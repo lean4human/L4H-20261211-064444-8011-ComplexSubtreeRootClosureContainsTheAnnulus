@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty subset contributes no constant term. A singleton subset contributes the first power and the whole vertex set contributes the power equal to the order for every tree.",
+      "clause": "finite-tree-and-polynomial",
+      "conclusion": "Summing a complex monomial for each filtered subset agrees with the polynomial whose coefficient at each positive degree counts subtrees of that order. The resulting value is tested for zero.",
+      "definitions": "The filtered powerset enumerates every vertex subset exactly once. Inducing the graph on a subset and testing connectedness gives the connected induced subgraphs used in Section One.",
+      "dependencies": "This step uses the manuscript’s definition and Mathlib’s finite powerset, induced graph, graph connectedness, and cardinality.",
+      "hypotheses": "The natural number is strictly positive and the simple graph is a tree. The subset filter requires nonemptiness and connectedness of the induced graph.",
+      "nonvacuity": "The single-vertex tree has a connected one-vertex subset and gives the polynomial consisting of the first power alone.",
+      "quantifiers": "Each root witness provides a positive order and a tree on the finite type of that order. Relabeling vertices preserves the collection and sizes of connected induced subgraphs.",
+      "scope_and_credit": "The definition is credited to its use in Section One of the cited Brown and Mol preprint. Enumeration by labeled finite types represents the full collection of finite trees.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero root is included because the source uses all zeros of the polynomial and its constant coefficient is zero. Membership in the closure allows limits of roots as well as roots themselves.",
+      "clause": "complex-roots-and-closure",
+      "conclusion": "Membership in the closure is equivalent to finding a witness root at strictly smaller distance than any specified positive error from the tested complex point.",
+      "definitions": "Complex roots are exactly zero evaluations of the subtree polynomial. The Mathlib closure on the complex plane uses its standard topology, equivalently the usual complex metric.",
+      "dependencies": "This step uses Section One’s terminology and the usual complex topology. The equivalence with approximation follows from open metric balls forming a neighborhood basis.",
+      "hypotheses": "A witness root only needs one positive-order simple tree and a vanishing polynomial evaluation. The closure is taken after collecting roots across all those trees.",
+      "nonvacuity": "The singleton tree contributes a root at zero, so the root set and its closure both contain at least one point.",
+      "quantifiers": "A complex number is a root in the collected set if some nonempty finite tree has that root. The tree and the root may vary with the tested point and the positive approximation error.",
+      "scope_and_credit": "Brown and Mol collect complex subtree roots at the end of Section Four. Their real interval theorem concerns the closure of the real roots and is credited for that narrower inclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both inequalities are weak, so all points on either circle are included in the obligation. In particular zero lies on the inner circle and negative two lies on the outer circle.",
+      "clause": "closed-annulus-inclusion",
+      "conclusion": "The annulus is contained in the closure of the union of the complex subtree roots. The direction is determined by taking each point of the annulus as the input to the closure membership requirement.",
+      "definitions": "The norm of the complex point plus one half measures distance from the center at negative one half. The inner radius is one half and the outer radius is three halves.",
+      "dependencies": "The statement follows the closing displayed question of Section Four for its center, radii and quantifiers. It uses the complex norm and the set closure in Mathlib.",
+      "hypotheses": "The first implication uses the inner lower bound and the second uses the outer upper bound. Together they restrict the tested point to exactly the displayed closed annulus.",
+      "nonvacuity": "Negative one half plus the imaginary unit has distance one from the center. The two boundary circles and the intervening points therefore give genuine instances of the universal claim.",
+      "quantifiers": "The target ranges over every complex point and requires closure membership whenever both radius inequalities hold. The approximation formulation then ranges over every positive error.",
+      "scope_and_credit": "Jason I. Brown and Lucas Mol posed this specific inclusion in the final paragraph of Section Four. The quantified points range over the fixed annulus. Conjecture Four dot Two bounds the roots of each tree using an order-dependent outer radius.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b39100235fb02f75297d051c82d8d9b1a9909020bdf03b913a27f09c3d1477ec",
+  "repository": "lean4human/L4H-20261211-064444-8011-ComplexSubtreeRootClosureContainsTheAnnulus",
+  "reviewer_operation": "site-review-aYgrirKMNuuJi_Xx6Vr7onhxF4OlXCt91im3vxkLcuw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section One on pages one and two supplies the polynomial and root definitions. The complete yes-or-no subquestion at the end of Section Four asks for inclusion of every point of the displayed fixed closed annulus in the closure of the complex subtree roots over all finite trees. The three anchors account for the finite-tree polynomial, zero evaluation and closure, and the two inclusive bounds and inclusion direction. The preceding broad inquiry about the closure supplies the context for this explicit subquestion.",
+  "source_digest": "e46e1ebd3d0a9e1058cdbefcee0ea18e119317765923ae02d28afacbf96436ce",
+  "target_id": "proposition"
+}

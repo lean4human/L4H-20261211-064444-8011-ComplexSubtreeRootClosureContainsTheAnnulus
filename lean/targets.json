@@ -24,6 +24,30 @@
           "value": "本题询问指定闭环域中的每一点是否都能由有限树的子树根任意逼近。这关系到子树多项式的复零点随树变化时的整体分布。"
         }
       },
+      "review": {
+        "boundary_cases": "The hypotheses admit equality at the inner and outer radii. A singleton tree is permitted and zero is retained as a root on the inner boundary.",
+        "correspondence": {
+          "conclusion": "Every complex point with distance between one half and three halves from the center lies in the usual topological closure of the set of all complex subtree roots.",
+          "correspondence": "Every nonempty finite tree can be relabeled on the finite type determined by its order. Grouping the filtered vertex subsets by cardinality gives the source polynomial, and closure membership states precisely the approximation condition in the manuscript.",
+          "definitions": "Section One counts connected induced subgraphs of each positive order to define the subtree polynomial. The target evaluates it by summing one complex power for each nonempty induced connected vertex set. Its zero values define the complex roots.",
+          "hypotheses": "The witness graphs are nonempty finite simple trees. The tested point is complex and is subject to both weak inequalities for its distance from the center, negative one half.",
+          "reviewer": "site-review-aYgrirKMNuuJi_Xx6Vr7onhxF4OlXCt91im3vxkLcuw",
+          "scope": "The target registers Brown and Mol’s explicit annulus inclusion question. Their Theorem Three dot Four gives the real segment from negative two to negative one. Their Conjecture Four dot Two concerns the locations of the roots of each individual tree.",
+          "source_statement": "The final paragraph of Section Four, across pages fourteen and fifteen of the first arXiv version, asks whether the closure of the complex subtree roots of all trees contains the displayed entire annulus."
+        },
+        "dependencies": "The target imports Mathlib for finite sets, simple graphs, complex arithmetic and the standard topology. The source for the definitions and the question is the fixed Brown and Mol preprint.",
+        "domains": "Tree orders are positive natural numbers, trees are simple graphs on finite vertex sets, the roots and tested points are complex, and the two norm inequalities compare real numbers.",
+        "evidence": {
+          "audit_sha256": "caa12d8d4532dcd91bb6844aac9ba3b956ca332536fd5abee946a561e0e4523a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b39100235fb02f75297d051c82d8d9b1a9909020bdf03b913a27f09c3d1477ec"
+        },
+        "nonvacuity": "The annulus contains zero and negative two on its boundary circles and negative one half plus the imaginary unit in its interior. The roots set contains zero from a singleton tree.",
+        "preparer": "site-publication-045490f409dbe8d0e4d6faa490f684f9e6400a46",
+        "reviewer": "site-review-aYgrirKMNuuJi_Xx6Vr7onhxF4OlXCt91im3vxkLcuw",
+        "source_sha256": "e46e1ebd3d0a9e1058cdbefcee0ea18e119317765923ae02d28afacbf96436ce",
+        "target_digest": "023d2e38601107b7e2bc10ec883187bbf1e4aad0503e7bd2a052ef535162223e"
+      },
       "source": {
         "authors": [
           "Jason I. Brown",
@@ -35,7 +59,7 @@
         "revision": "045490f409dbe8d0e4d6faa490f684f9e6400a46",
         "sha256": "e46e1ebd3d0a9e1058cdbefcee0ea18e119317765923ae02d28afacbf96436ce"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "023d2e38601107b7e2bc10ec883187bbf1e4aad0503e7bd2a052ef535162223e"
     }
   }

@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-064444-8011-ComplexSubtreeRootClosureContainsTheAnnulus",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the closure of the complex subtree roots of all finite trees contain every point of the following closed annulus?\n$$\\left\\{z\\in\\mathbb{C}\\;\\middle|\\;\\frac{1}{2}\\le \\left|z+\\frac{1}{2}\\right|\\le \\frac{3}{2}\\right\\}$$\nIn other words, for every point $z$ of this annulus and every $\\varepsilon>0$, is there a finite tree $T$ and a complex root $w$ of $\\Phi_T$ with $|w-z|<\\varepsilon$?",
+          "title": "Does the Closure of Complex Subtree Roots Contain the Entire Annulus?",
+          "value": "The question asks whether every point of a specified closed annulus can be approximated arbitrarily closely by subtree roots from finite trees. It concerns the collective distribution of complex zeros of a graph polynomial over all finite trees."
+        },
+        "zh": {
+          "statement": "所有有限树的复子树根所成集合的闭包，是否包含下列闭环域的每一点？\n$$\\left\\{z\\in\\mathbb{C}\\;\\middle|\\;\\frac{1}{2}\\le \\left|z+\\frac{1}{2}\\right|\\le \\frac{3}{2}\\right\\}$$\n换言之，对该闭环域中的每一点 $z$ 和任意 $\\varepsilon>0$，是否都存在一棵有限树 $T$ 及其子树多项式 $\\Phi_T$ 的一个复根 $w$，使得 $|w-z|<\\varepsilon$？",
+          "title": "复子树根的闭包是否包含整个指定环域？",
+          "value": "本题询问指定闭环域中的每一点是否都能由有限树的子树根任意逼近。这关系到子树多项式的复零点随树变化时的整体分布。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jason I. Brown",
+          "Lucas Mol"
+        ],
+        "locator": "Section Four, final paragraph, from the end of page fourteen to the opening of page fifteen.",
+        "path": "README.md",
+        "prior_credit": "Brown and Mol posed the annulus question and proved that the closure of the real subtree roots contains the interval from minus two to minus one.",
+        "revision": "045490f409dbe8d0e4d6faa490f684f9e6400a46",
+        "sha256": "e46e1ebd3d0a9e1058cdbefcee0ea18e119317765923ae02d28afacbf96436ce"
+      },
+      "state": "preparing",
+      "target_digest": "023d2e38601107b7e2bc10ec883187bbf1e4aad0503e7bd2a052ef535162223e"
+    }
+  }
 }

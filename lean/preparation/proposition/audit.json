@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty subset contributes no constant term. Each singleton subset contributes a first power and the full vertex set contributes the power whose exponent is the order of the tree.",
+      "clause": "finite-tree-and-polynomial",
+      "conclusion": "Each retained subset contributes one power of the complex argument. Grouping by subset size gives the coefficient counting subtrees of that size, so the finite sum is the polynomial evaluated at that argument.",
+      "definitions": "A vertex subset determines one induced graph, and the filter retains exactly the nonempty subsets inducing a connected graph. Their cardinalities give the orders counted in Section One.",
+      "dependencies": "The enumeration uses the Mathlib powerset and filter of a finite set. The explicit finite-set annotations place cardinality and the coercion for the induced graph on their intended domains.",
+      "hypotheses": "The witness graph is simple and satisfies the tree predicate. The positive order excludes the empty graph and the filter requires nonemptiness and induced connectivity.",
+      "nonvacuity": "The singleton vertex type carries a tree and the only retained subset is the full singleton. The resulting polynomial is the first power of its argument.",
+      "quantifiers": "A witness for a collected root has some positive natural order and some tree on the finite vertex type of that order. Every nonempty finite tree admits such a labeling.",
+      "scope_and_credit": "Section One of the Brown and Mol preprint supplies the polynomial and coefficient definitions. Labeling by the finite type of a given order covers the same trees up to relabeling.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero root is included, since every retained vertex set has positive size. A point can belong to the closure by being a root itself or by arbitrarily close approximation.",
+      "clause": "complex-roots-and-closure",
+      "conclusion": "Closure membership means that for every strictly positive error there is a collected root whose distance from the point is strictly less than that error.",
+      "definitions": "The polynomial vanishes exactly at its complex roots. The closure is the standard topological closure on the complex plane, with neighborhoods given by the usual complex norm.",
+      "dependencies": "Section One defines subtree roots as zeros of the polynomial. The open metric balls in the Mathlib complex topology give the neighborhood characterization used by the manuscript.",
+      "hypotheses": "A root witness requires a nonempty finite simple tree and a vanishing polynomial evaluation. The root set is collected before the closure is taken.",
+      "nonvacuity": "The one-vertex tree contributes zero as a root, which in particular gives a point belonging to both the collected set and its closure.",
+      "quantifiers": "A complex number belongs to the collected set when some positive-order tree has it as a root. In the metric formulation a root and its tree may both vary with the tested point and positive error.",
+      "scope_and_credit": "The all-trees complex root collection is the one Brown and Mol ask about in Section Four. Their Theorem Three dot Four is credited for the real interval inclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak relations include both circles, including zero on the inner circle and negative two on the outer circle. There is no requirement for points at distances outside the two bounds.",
+      "clause": "closed-annulus-inclusion",
+      "conclusion": "The conclusion demands membership in the closure for each annulus point. This is inclusion of the entire closed annulus in the closure of the collected complex roots.",
+      "definitions": "Adding one half and taking the complex norm measures distance from negative one half. The fixed inner and outer radii are one half and three halves respectively.",
+      "dependencies": "The closing question of Section Four fixes the complex center, both radii and the inclusion direction. The formulation uses the Mathlib complex norm and set closure.",
+      "hypotheses": "The first implication requires the norm to be at least one half and the second requires it to be at most three halves. Both hypotheses together describe the displayed closed annulus.",
+      "nonvacuity": "Negative one half plus the imaginary unit lies strictly between the two circles, and the circles themselves supply boundary instances of the quantifier.",
+      "quantifiers": "The target tests every complex point satisfying both weak bounds. For each such point the metric restatement ranges over every positive error before choosing a witnessing tree and root.",
+      "scope_and_credit": "Brown and Mol posed this particular inclusion as a standalone yes-or-no subquestion in the final paragraph of Section Four. Conjecture Four dot Two separately gives necessary root bounds with an order-dependent outer radius.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8956bc7536ffd5ee690bc83ef08d571c8186da4bbe751ffdffdd134453b68a14",
+  "repository": "lean4human/L4H-20261211-064444-8011-ComplexSubtreeRootClosureContainsTheAnnulus",
+  "reviewer_operation": "site-review-qFfDeov7JH-iakEx-3VV02CwFmxALyqyeVu4w_0uEwI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section One on pages one and two defines the subtree polynomial and its roots. The explicit closing subquestion of Section Four asks about inclusion of the entire displayed closed annulus in the closure of the complex subtree roots of all trees. The three anchored clauses account for the witness tree and its polynomial, the union of the complex zeros and the topology, and the two weak radius bounds and inclusion direction. The adjacent numbered conjecture concerns root location for each tree and supplies no hypothesis to this question.",
+  "source_digest": "37841a943e76a8cb712869607c5407f95af1603524ac561791db58c1fbfa5771",
+  "target_id": "proposition"
+}

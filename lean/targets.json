@@ -24,6 +24,30 @@
           "value": "本题询问指定闭环域中的每一点是否都能由有限树的子树根任意逼近。这关系到子树多项式的复零点随树变化时的整体分布。"
         }
       },
+      "review": {
+        "boundary_cases": "The two weak bounds encompass both boundary circles. The singleton tree is admitted and its zero root lies on the inner boundary.",
+        "correspondence": {
+          "conclusion": "Every point with distance at least one half and at most three halves from negative one half belongs to the standard topological closure of the union of the complex subtree roots.",
+          "correspondence": "Relabeling the vertices along a bijection to a finite index type preserves induced connectivity and order. Grouping the powers by subset size yields the source polynomial and the ordinary complex metric gives the manuscript approximation condition.",
+          "definitions": "Section One defines the subtree polynomial through counts of connected induced subgraphs. Summing one complex power for each nonempty connected induced vertex set evaluates that polynomial directly.",
+          "hypotheses": "Each root witness comes from a nonempty finite simple tree. The tested point is complex and its distance from negative one half satisfies both weak radius inequalities.",
+          "reviewer": "site-review-qFfDeov7JH-iakEx-3VV02CwFmxALyqyeVu4w_0uEwI",
+          "scope": "The registered proposition is the explicit annulus subquestion of the closing inquiry. Theorem Three dot Four concerns the real interval, and Conjecture Four dot Two concerns necessary bounds for the roots of an individual tree.",
+          "source_statement": "The last paragraph of Section Four crosses pages fourteen and fifteen. Brown and Mol ask whether the closure of the complex subtree roots of all trees contains the entire displayed annulus."
+        },
+        "dependencies": "The preprint supplies the polynomial and the question. Mathlib supplies finite powersets, induced simple graphs, cardinalities, complex powers, the complex norm and topological closure.",
+        "domains": "Tree orders are positive natural numbers. The graphs are finite simple trees, the roots and tested points are complex, and the norm bounds are real.",
+        "evidence": {
+          "audit_sha256": "69137696ae8f1375df02c7ec507295b39d0e336568973e076bb0a7dc773c1d20",
+          "owner_pull_request": 2,
+          "proposal_sha256": "8956bc7536ffd5ee690bc83ef08d571c8186da4bbe751ffdffdd134453b68a14"
+        },
+        "nonvacuity": "Zero and negative two lie on the inner and outer circles respectively. Negative one half plus the imaginary unit lies between the circles. A singleton tree contributes the root zero.",
+        "preparer": "site-publication-e5a49552c6ef72a119c847c9c9c1ad1ce54cc4cc",
+        "reviewer": "site-review-qFfDeov7JH-iakEx-3VV02CwFmxALyqyeVu4w_0uEwI",
+        "source_sha256": "37841a943e76a8cb712869607c5407f95af1603524ac561791db58c1fbfa5771",
+        "target_digest": "2332e2c3b4da696aebc9ffb57785dfefc01267d9eb63f355bca437b365ee2ae4"
+      },
       "source": {
         "authors": [
           "Jason I. Brown",
@@ -35,7 +59,7 @@
         "revision": "e5a49552c6ef72a119c847c9c9c1ad1ce54cc4cc",
         "sha256": "37841a943e76a8cb712869607c5407f95af1603524ac561791db58c1fbfa5771"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2332e2c3b4da696aebc9ffb57785dfefc01267d9eb63f355bca437b365ee2ae4"
     }
   }

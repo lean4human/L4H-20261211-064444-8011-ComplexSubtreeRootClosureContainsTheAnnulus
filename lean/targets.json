@@ -32,11 +32,11 @@
         "locator": "Section Four, final paragraph, from the end of page fourteen to the opening of page fifteen.",
         "path": "README.md",
         "prior_credit": "Brown and Mol posed the annulus question and proved that the closure of the real subtree roots contains the interval from minus two to minus one.",
-        "revision": "045490f409dbe8d0e4d6faa490f684f9e6400a46",
-        "sha256": "e46e1ebd3d0a9e1058cdbefcee0ea18e119317765923ae02d28afacbf96436ce"
+        "revision": "e5a49552c6ef72a119c847c9c9c1ad1ce54cc4cc",
+        "sha256": "37841a943e76a8cb712869607c5407f95af1603524ac561791db58c1fbfa5771"
       },
       "state": "preparing",
-      "target_digest": "023d2e38601107b7e2bc10ec883187bbf1e4aad0503e7bd2a052ef535162223e"
+      "target_digest": "2332e2c3b4da696aebc9ffb57785dfefc01267d9eb63f355bca437b365ee2ae4"
     }
   }
 }

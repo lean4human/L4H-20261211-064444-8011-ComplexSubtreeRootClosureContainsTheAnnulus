@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite tree $T$ on $n\\ge 1$ vertices, let $s_k(T)$ count the connected induced subgraphs of $T$ with $k$ vertices. Its subtree polynomial is\n$$\\Phi_T(x)=\\sum_{k=1}^{n} s_k(T)x^k.$$",
+      "id": "finite-tree-and-polynomial",
+      "lean_fragment": "∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n        0 < n ∧ G.IsTree ∧\n          ((Finset.univ : Finset (Fin n)).powerset.filter\n            (fun (S : Finset (Fin n)) =>\n              S.Nonempty ∧ (G.induce (↑S : Set (Fin n))).Connected)).sum\n              (fun (S : Finset (Fin n)) => w ^ S.card) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A complex subtree root of $T$ is any complex zero of $\\Phi_T$, including zero. The closure is taken in the usual topology of the complex plane.",
+      "id": "complex-roots-and-closure",
+      "lean_fragment": "let roots : Set ℂ :=\n      {w | ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n        0 < n ∧ G.IsTree ∧\n          ((Finset.univ : Finset (Fin n)).powerset.filter\n            (fun (S : Finset (Fin n)) =>\n              S.Nonempty ∧ (G.induce (↑S : Set (Fin n))).Connected)).sum\n              (fun (S : Finset (Fin n)) => w ^ S.card) = 0}\n    ∀ z : ℂ,\n      (1 / 2 : ℝ) ≤ ‖z + (1 / 2 : ℂ)‖ →\n      ‖z + (1 / 2 : ℂ)‖ ≤ (3 / 2 : ℝ) →\n      z ∈ closure roots",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the closure of the complex subtree roots of all finite trees contain every point of the following closed annulus?\n$$\\left\\{z\\in\\mathbb{C}\\;\\middle|\\;\\frac{1}{2}\\le \\left|z+\\frac{1}{2}\\right|\\le \\frac{3}{2}\\right\\}$$\nIn other words, for every point $z$ of this annulus and every $\\varepsilon>0$, is there a finite tree $T$ and a complex root $w$ of $\\Phi_T$ with $|w-z|<\\varepsilon$?",
+      "id": "closed-annulus-inclusion",
+      "lean_fragment": "∀ z : ℂ,\n      (1 / 2 : ℝ) ≤ ‖z + (1 / 2 : ℂ)‖ →\n      ‖z + (1 / 2 : ℂ)‖ ≤ (3 / 2 : ℝ) →\n      z ∈ closure roots",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e5a49552c6ef72a119c847c9c9c1ad1ce54cc4cc",
+  "reading": {
+    "en": {
+      "contribution": "The formal proposition evaluates the subtree polynomial by summing one power per nonempty connected induced vertex set. It asks whether the closure of the collected complex roots contains every point of the specified annulus, including both boundary circles.",
+      "credit": "Jason I. Brown and Lucas Mol posed the annulus question in the final paragraph of Section Four of the first arXiv version of On the roots of the subtree polynomial in 2018. Their Theorem Three dot Four establishes the real interval inclusion.",
+      "motivation": "Brown and Mol proved that the closure of the real subtree roots contains the interval from minus two to minus one. They then asked how much of the complex plane can be approximated by subtree roots of finite trees, singling out a closed annulus.",
+      "statement": "Does the closure of the complex subtree roots of all finite trees contain every point of the following closed annulus?\n$$\\left\\{z\\in\\mathbb{C}\\;\\middle|\\;\\frac{1}{2}\\le \\left|z+\\frac{1}{2}\\right|\\le \\frac{3}{2}\\right\\}$$\nIn other words, for every point $z$ of this annulus and every $\\varepsilon>0$, is there a finite tree $T$ and a complex root $w$ of $\\Phi_T$ with $|w-z|<\\varepsilon$?",
+      "title": "Does the Closure of Complex Subtree Roots Contain the Entire Annulus?"
+    },
+    "zh": {
+      "contribution": "形式化通过枚举非空连通诱导子图，按顶点数给每个子图计入相应的复数幂，从而对子树多项式求值。命题要求合并所有有限树的复子树根后取闭包，包含指定闭环域及其两条边界圆周。",
+      "credit": "杰森·布朗与卢卡斯·莫尔于二零一八年在《On the roots of the subtree polynomial》首个预印本的第四节末段提出环域问题，并在定理三点四中证明了实子树根闭包的区间包含。",
+      "motivation": "布朗与莫尔证明实子树根的闭包含有从负二到负一的闭区间。他们在文末进一步询问，指定闭环域中的每一点能否由有限树的复子树根任意逼近。",
+      "statement": "所有有限树的复子树根所成集合的闭包，是否包含下列闭环域的每一点？\n$$\\left\\{z\\in\\mathbb{C}\\;\\middle|\\;\\frac{1}{2}\\le \\left|z+\\frac{1}{2}\\right|\\le \\frac{3}{2}\\right\\}$$\n换言之，对该闭环域中的每一点 $z$ 和任意 $\\varepsilon>0$，是否都存在一棵有限树 $T$ 及其子树多项式 $\\Phi_T$ 的一个复根 $w$，使得 $|w-z|<\\varepsilon$？",
+      "title": "复子树根的闭包是否包含整个指定环域？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-064444-8011-ComplexSubtreeRootClosureContainsTheAnnulus",
+  "review_scope": {
+    "boundary_cases": "The two weak bounds encompass both boundary circles. The singleton tree is admitted and its zero root lies on the inner boundary.",
+    "correspondence": {
+      "conclusion": "Every point with distance at least one half and at most three halves from negative one half belongs to the standard topological closure of the union of the complex subtree roots.",
+      "correspondence": "Relabeling the vertices along a bijection to a finite index type preserves induced connectivity and order. Grouping the powers by subset size yields the source polynomial and the ordinary complex metric gives the manuscript approximation condition.",
+      "definitions": "Section One defines the subtree polynomial through counts of connected induced subgraphs. Summing one complex power for each nonempty connected induced vertex set evaluates that polynomial directly.",
+      "hypotheses": "Each root witness comes from a nonempty finite simple tree. The tested point is complex and its distance from negative one half satisfies both weak radius inequalities.",
+      "reviewer": "site-review-qFfDeov7JH-iakEx-3VV02CwFmxALyqyeVu4w_0uEwI",
+      "scope": "The registered proposition is the explicit annulus subquestion of the closing inquiry. Theorem Three dot Four concerns the real interval, and Conjecture Four dot Two concerns necessary bounds for the roots of an individual tree.",
+      "source_statement": "The last paragraph of Section Four crosses pages fourteen and fifteen. Brown and Mol ask whether the closure of the complex subtree roots of all trees contains the entire displayed annulus."
+    },
+    "dependencies": "The preprint supplies the polynomial and the question. Mathlib supplies finite powersets, induced simple graphs, cardinalities, complex powers, the complex norm and topological closure.",
+    "domains": "Tree orders are positive natural numbers. The graphs are finite simple trees, the roots and tested points are complex, and the norm bounds are real.",
+    "nonvacuity": "Zero and negative two lie on the inner and outer circles respectively. Negative one half plus the imaginary unit lies between the circles. A singleton tree contributes the root zero.",
+    "preparer": "site-publication-e5a49552c6ef72a119c847c9c9c1ad1ce54cc4cc",
+    "reviewer": "site-review-qFfDeov7JH-iakEx-3VV02CwFmxALyqyeVu4w_0uEwI",
+    "source_sha256": "37841a943e76a8cb712869607c5407f95af1603524ac561791db58c1fbfa5771",
+    "target_digest": "2332e2c3b4da696aebc9ffb57785dfefc01267d9eb63f355bca437b365ee2ae4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jason I. Brown",
+      "Lucas Mol"
+    ],
+    "locator": "Section Four, final paragraph, from the end of page fourteen to the opening of page fifteen.",
+    "path": "README.md",
+    "prior_credit": "Brown and Mol posed the annulus question and proved that the closure of the real subtree roots contains the interval from minus two to minus one.",
+    "revision": "e5a49552c6ef72a119c847c9c9c1ad1ce54cc4cc",
+    "sha256": "37841a943e76a8cb712869607c5407f95af1603524ac561791db58c1fbfa5771"
+  },
+  "source_digest": "37841a943e76a8cb712869607c5407f95af1603524ac561791db58c1fbfa5771",
+  "sources": {
+    "README.md": {
+      "sha256": "37841a943e76a8cb712869607c5407f95af1603524ac561791db58c1fbfa5771"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    let roots : Set ℂ :=\n      {w | ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n        0 < n ∧ G.IsTree ∧\n          ((Finset.univ : Finset (Fin n)).powerset.filter\n            (fun (S : Finset (Fin n)) =>\n              S.Nonempty ∧ (G.induce (↑S : Set (Fin n))).Connected)).sum\n              (fun (S : Finset (Fin n)) => w ^ S.card) = 0}\n    ∀ z : ℂ,\n      (1 / 2 : ℝ) ≤ ‖z + (1 / 2 : ℂ)‖ →\n      ‖z + (1 / 2 : ℂ)‖ ≤ (3 / 2 : ℝ) →\n      z ∈ closure roots\n",
+    "state": "preparing",
+    "target_digest": "2332e2c3b4da696aebc9ffb57785dfefc01267d9eb63f355bca437b365ee2ae4"
+  },
+  "target_id": "proposition"
+}
